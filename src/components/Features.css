@@ -1,0 +1,257 @@
+.features {
+    background-color: var(--white);
+    padding: 5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative 3D elements for white background */
+.features::before,
+.features::after {
+    content: '';
+    position: absolute;
+    background-image: url('/src/assets/background-3d-elements.png');
+    background-size: 300px;
+    background-repeat: no-repeat;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.features::before {
+    top: 100px;
+    right: -80px;
+    width: 300px;
+    height: 300px;
+    transform: rotate(15deg);
+}
+
+.features::after {
+    bottom: 100px;
+    left: -80px;
+    width: 300px;
+    height: 300px;
+    transform: rotate(-15deg) scaleX(-1);
+}
+
+.features .container {
+    position: relative;
+    z-index: 1;
+}
+
+.features-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+}
+
+/* Right Content */
+.features-content {
+    max-width: 100%;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    color: #106EBE;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+}
+
+.features-title {
+    font-size: 3.5rem;
+    color: #0A2A43;
+    margin-bottom: 2rem;
+    font-weight: 900;
+    margin-top: 0;
+}
+
+.features-desc {
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+}
+
+.features-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 2rem;
+    margin-bottom: 3rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.check-icon {
+    color: #00C8D4;
+    flex-shrink: 0;
+}
+
+/* Discover Box */
+.discover-box {
+    background-color: #F6FAFF;
+    padding: 1.5rem 2rem;
+    border-radius: 8px;
+    border: 1px solid #D7EAF8;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.discover-title {
+    font-size: 2rem;
+    color: #106EBE;
+    font-weight: 800;
+    margin: 0;
+}
+
+.discover-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-discover {
+    background-color: #00C8D4;
+    color: #FFFFFF;
+    padding: 0.8rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    border: 2px solid #00C8D4;
+}
+
+.btn-discover:hover {
+    background-color: #106EBE;
+    color: #FFFFFF;
+    border-color: #106EBE;
+}
+
+/* Left Image - Diamond Shape with Continuous 3D Animation */
+.features-image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    perspective: 1200px;
+}
+
+.diamond-shape {
+    width: 320px;
+    height: 320px;
+    transform: rotate(45deg);
+    overflow: hidden;
+    border-radius: 40px;
+    box-shadow: 0 20px 50px rgba(16, 110, 190, 0.2);
+    border: 8px solid #FFFFFF;
+    position: relative;
+    z-index: 1;
+    transform-style: preserve-3d;
+    animation: float3D 6s ease-in-out infinite;
+}
+
+.diamond-shape img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: rotate(-45deg);
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.diamond-shape .features-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: rotate(-45deg);
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+@keyframes float3D {
+
+    0%,
+    100% {
+        transform: rotate(45deg) rotateY(-5deg) rotateX(3deg) translateZ(0px);
+    }
+
+    25% {
+        transform: rotate(45deg) rotateY(5deg) rotateX(-3deg) translateZ(15px);
+    }
+
+    50% {
+        transform: rotate(45deg) rotateY(8deg) rotateX(5deg) translateZ(20px);
+    }
+
+    75% {
+        transform: rotate(45deg) rotateY(-3deg) rotateX(-5deg) translateZ(10px);
+    }
+}
+
+.features-img {
+    width: 150%;
+    height: 150%;
+    object-fit: cover;
+    object-position: center;
+    transform: rotate(-45deg) translate(-17%, -17%);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+}
+
+.diamond-shape:hover {
+    animation-play-state: paused;
+    box-shadow: 0 30px 70px rgba(16, 110, 190, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .features-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .features-content {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .features-list {
+        text-align: left;
+        max-width: 500px;
+        margin: 0 auto 3rem;
+    }
+
+    .discover-box {
+        flex-direction: column;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .discover-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-discover {
+        justify-content: center;
+    }
+
+    .diamond-shape {
+        width: 280px;
+        height: 280px;
+    }
+}

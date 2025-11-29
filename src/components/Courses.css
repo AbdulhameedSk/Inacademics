@@ -1,0 +1,163 @@
+.courses {
+    background-color: var(--white);
+    padding: 60px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative 3D elements for white background */
+.courses::before,
+.courses::after {
+    content: '';
+    position: absolute;
+    background-image: url('/src/assets/background-3d-elements.png');
+    background-size: 350px;
+    background-repeat: no-repeat;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.courses::before {
+    top: 50px;
+    left: -100px;
+    width: 350px;
+    height: 350px;
+    transform: rotate(-20deg);
+}
+
+.courses::after {
+    bottom: 50px;
+    right: -100px;
+    width: 350px;
+    height: 350px;
+    transform: rotate(20deg) scaleX(-1);
+}
+
+.courses .container {
+    position: relative;
+    z-index: 1;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-label {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #106EBE;
+    margin-bottom: 0.5rem;
+}
+
+.section-title-serif {
+    font-family: serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0A2A43;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    perspective: 1000px;
+}
+
+.program-card {
+    background: #F6FAFF;
+    text-align: center;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(16, 110, 190, 0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.program-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0, 200, 212, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.program-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(16, 110, 190, 0.3);
+}
+
+.program-card:hover::before {
+    opacity: 1;
+}
+
+.program-image {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.program-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.program-card:hover .program-image img {
+    transform: scale(1.1);
+}
+
+.program-content {
+    padding: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.program-title {
+    font-size: 1.5rem;
+    color: #00C8D4;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.program-card:hover .program-title {
+    color: #106EBE;
+}
+
+.program-subtitle {
+    font-size: 1.1rem;
+    color: #0A2A43;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.program-desc {
+    font-size: 0.9rem;
+    color: #106EBE;
+    line-height: 1.6;
+    padding: 0 10px;
+}
+
+@media (max-width: 992px) {
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+}
