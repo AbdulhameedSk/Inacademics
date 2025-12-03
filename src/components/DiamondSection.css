@@ -1,0 +1,85 @@
+/* DiamondSection.css */
+
+:root{
+    --size: 320px;
+    --accent: rgba(0,0,0,0.45);
+    --overlay: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.55));
+}
+
+.diamond-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 0;
+}
+
+/* The rotated square that looks like a diamond */
+.diamond-shape{
+    width: var(--size);
+    height: var(--size);
+    transform: rotate(45deg);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    border-radius: 6px; /* subtle rounding, remove if you want sharp points */
+    transition: transform .25s ease, box-shadow .25s ease;
+    background: var(--accent);
+}
+.diamond-shape:hover{
+    transform: rotate(45deg) scale(1.03);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+}
+
+/* Keep the image visually upright by counter-rotating it */
+.diamond-image{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: rotate(-45deg) scale(1.12); /* scale a little to avoid edges showing */
+    transform-origin: center;
+}
+
+/* overlay sits on top of the image (rotated with container) */
+.diamond-overlay{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    transition: background .2s ease, opacity .2s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* reveal overlay on hover */
+.diamond-shape:hover .diamond-overlay{
+    opacity: 1;
+    background: var(--overlay);
+    pointer-events: none;
+}
+
+/* text must be counter-rotated so it's readable */
+.diamond-text{
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    padding: 8px 12px;
+    line-height: 1.1;
+    transform: rotate(-45deg);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    font-size: clamp(18px, 2.4vw, 26px);
+    letter-spacing: 0.2px;
+    user-select: none;
+    white-space: pre-line; /* supports the <br /> in the JSX */
+}
+
+/* Responsive size adjustments */
+@media (max-width: 700px){
+    :root{ --size: 260px; }
+}
+@media (max-width: 420px){
+    :root{ --size: 200px; }
+    .diamond-text{ font-size: clamp(14px, 4vw, 18px); }
+}
